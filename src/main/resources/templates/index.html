@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Management System</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="container-box">
+
+        <!-- HEADER -->
+        <div class="page-header mb-4">
+
+            <div>
+                <h1 class="main-title">
+                    Salary Management System
+                </h1>
+
+                <p class="sub-title">
+                    Manage employees information easily
+                </p>
+            </div>
+
+        </div>
+
+        <!-- USER FORM -->
+        <div class="custom-card mb-4">
+
+            <div class="card-title-area">
+
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-person-fill fs-4"></i>
+
+                    <h3 class="m-0">
+                        User Information
+                    </h3>
+                </div>
+
+            </div>
+
+            <div class="card-body-area">
+
+                <!-- SUCCESS MESSAGE -->
+                <div th:if="${success}"
+                     class="alert alert-success custom-alert-success">
+
+                    <i class="bi bi-check-circle-fill me-2"></i>
+
+                    <span th:text="${success}"></span>
+
+                </div>
+
+                <!-- ERROR MESSAGE -->
+                <div th:if="${error}"
+                     class="alert alert-danger custom-alert-danger">
+
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                    <span th:text="${error}"></span>
+
+                </div>
+
+                <form th:action="@{/save}"
+                      th:object="${employee}"
+                      method="post">
+
+                    <!-- Hidden ID -->
+                    <input type="hidden" th:field="*{id}">
+
+                    <!-- NAME -->
+                    <div class="row mb-4 align-items-center">
+
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold">
+                                Name
+                            </label>
+                        </div>
+
+                        <div class="col-md-7">
+
+                            <input type="text"
+                                   class="form-control custom-input"
+                                   placeholder="Enter employee name"
+                                   th:field="*{name}">
+
+                            <small class="text-danger"
+                                   th:if="${#fields.hasErrors('name')}"
+                                   th:errors="*{name}">
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- AGE -->
+                    <div class="row mb-4 align-items-center">
+
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold">
+                                Age
+                            </label>
+                        </div>
+
+                        <div class="col-md-7">
+
+                            <input type="number"
+                                   class="form-control custom-input"
+                                   placeholder="Enter employee age"
+                                   th:field="*{age}">
+
+                            <small class="text-danger"
+                                   th:if="${#fields.hasErrors('age')}"
+                                   th:errors="*{age}">
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SALARY -->
+                    <div class="row mb-4 align-items-center">
+
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold">
+                                Salary
+                            </label>
+                        </div>
+
+                        <div class="col-md-7">
+
+                            <input type="number"
+                                   class="form-control custom-input"
+                                   placeholder="Enter employee salary"
+                                   th:field="*{salary}">
+
+                            <small class="text-danger"
+                                   th:if="${#fields.hasErrors('salary')}"
+                                   th:errors="*{salary}">
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTON -->
+                    <div class="text-end">
+
+                        <button type="submit"
+                                class="btn btn-add">
+
+                            <i class="bi bi-floppy-fill me-1"></i>
+
+                            <span th:if="${employee.id == null}">
+                                Save
+                            </span>
+
+                            <span th:unless="${employee.id == null}">
+                                Update
+                            </span>
+
+                        </button>
+
+                        <a href="/"
+                           class="btn btn-reset">
+
+                            <i class="bi bi-arrow-clockwise me-1"></i>
+
+                            Reset Form
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- EMPLOYEE LIST -->
+        <div class="custom-card">
+
+            <div class="card-title-area d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <i class="bi bi-people-fill fs-4"></i>
+
+                    <h3 class="m-0">
+                        List of Users
+                    </h3>
+
+                </div>
+
+                <!-- SEARCH -->
+                <form action="/"
+                      method="get"
+                      class="d-flex search-form">
+
+                    <input type="text"
+                           name="keyword"
+                           class="form-control me-2 search-input"
+                           placeholder="Search employee...">
+
+                    <button class="btn btn-dark">
+
+                        <i class="bi bi-search"></i>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="card-body-area">
+
+                <div class="table-responsive">
+
+                    <table class="table custom-table align-middle text-center">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>NAME</th>
+                            <th>AGE</th>
+                            <th>SALARY</th>
+                            <th>ACTION</th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:each="emp : ${listEmployees}">
+
+                            <td th:text="${emp.id}"></td>
+
+                            <td class="fw-semibold"
+                                th:text="${emp.name}"></td>
+
+                            <td th:text="${emp.age}"></td>
+
+                            <td>
+
+                                <span class="salary-badge">
+
+                                    $<span th:text="${emp.salary}"></span>
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <!-- EDIT -->
+                                <a th:href="@{/edit/{id}(id=${emp.id})}"
+                                   class="btn btn-edit">
+
+                                    <i class="bi bi-pencil-square me-1"></i>
+
+                                    Edit
+
+                                </a>
+
+                                <!-- DELETE -->
+                                <a th:href="@{/delete/{id}(id=${emp.id})}"
+                                   class="btn btn-remove"
+                                   onclick="return confirm('Delete this employee?')">
+
+                                    <i class="bi bi-trash-fill me-1"></i>
+
+                                    Remove
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- EMPTY -->
+                        <tr th:if="${#lists.isEmpty(listEmployees)}">
+
+                            <td colspan="5">
+
+                                <div class="empty-box">
+
+                                    <i class="bi bi-inbox display-6"></i>
+
+                                    <p class="mt-2">
+                                        No employees found
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS -->
+<script th:src="@{/js/app.js}"></script>
+
+</body>
+</html>
